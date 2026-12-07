@@ -3,12 +3,23 @@
 import express, { type Request, type Response, type NextFunction } from "express";
 import { pool } from "./db/index.js";
 import firstCrudRoutes from "./routes/firstCrud.routes.js";
+import cors from "cors";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true, // Required later when we send HTTP-only cookies for Auth!
+  })
+);
+
 app.use(express.json());
 
+
+ 
 // Health check
 app.get("/health", async (req: Request, res: Response) => {
   const result = await pool.query("SELECT NOW() as timestamp");
