@@ -47,7 +47,7 @@ export const registerUser = async (
     const passwordHash = await bcrypt.hash(pepperedPassword, 10);
 
     const result = await pool.query<PublicUser>(
-        "INSERT INTO users (email, password_hash VALUES($1, $2) RETURNING id, email, created_at",
+        "INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email, created_at",
         [email.toLowerCase(), passwordHash]
     );
     return result.rows[0]!;
