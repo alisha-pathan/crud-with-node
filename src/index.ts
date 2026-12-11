@@ -5,13 +5,15 @@ import { pool } from "./db/index.js";
 import firstCrudRoutes from "./routes/firstCrud.routes.js";
 import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
+import { env } from "./config/env.js";
+import { AppError } from "./errors/appError.js";
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = env.PORT
 
 app.use(
     cors({
-        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        origin: env.CLIENT_URL,
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
         credentials: true, // Required later when we send HTTP-only cookies for Auth!
     })
@@ -36,9 +38,15 @@ app.use((req: Request, res: Response) => {
 
 // Global Error Handler (Must have 4 parameters!)
 app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof AppError) {
+        res.status(err.statusCode).json({ error: err.message });
+        return;
+    }
+
     console.error("Unhandled error:", err);
     res.status(500).json({ error: "Internal server error" });
 });
+
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

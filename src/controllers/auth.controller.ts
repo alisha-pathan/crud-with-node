@@ -14,17 +14,10 @@ export const register = async (req: Request, res: Response) => {
         return;
     }
 
-    try {
-        const user = await authService.registerUser(parsed.data.email, parsed.data.password);
-        const token = await authService.signAccessToken(user);
-        res.status(201).json({ user, token });
-    } catch (err: any) {
-        if (err?.code === "23505") {
-            res.status(409).json({ error: "email is already registered" });
-            return;
-        }
-        throw err;
-    }
+    const user = await authService.registerUser(parsed.data.email, parsed.data.password);
+    const token = await authService.signAccessToken(user);
+    res.status(201).json({ user, token });
+
 }
 
 export const login = async (req: Request, res: Response) => {
