@@ -1,10 +1,10 @@
 // src\services\auth.service.ts 
 import bcrypt from "bcryptjs";
 import { SignJWT } from "jose";
-import { pool } from "../db/index.js";
+import { pool } from "../../db/index.js";
 import { createHmac } from "node:crypto";
-import { env } from "../config/env.js";
-import { ConflictError } from "../errors/appError.js";
+import { env } from "../../config/env.js";
+import { ConflictError } from "../../errors/appError.js";
 
 export interface PublicUser {
     id: number;

@@ -2,9 +2,9 @@
 
 import express, { type Request, type Response, type NextFunction } from "express";
 import { pool } from "./db/index.js";
-import firstCrudRoutes from "./routes/firstCrud.routes.js";
+import firstCrudRoutes from "./modules/items/firstCrud.routes.js";
 import cors from "cors";
-import authRoutes from "./routes/auth.routes.js";
+import authRoutes from "./modules/auth/auth.routes.js";
 import { env } from "./config/env.js";
 import { AppError } from "./errors/appError.js";
 

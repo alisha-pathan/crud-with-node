@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
-import * as authService from "../services/auth.service.js";
+import * as authService from "./auth.service.js";
 
 const authSchema = z.object({
     email: z.email("Invalid email format").trim().max(255),
